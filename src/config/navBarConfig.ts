@@ -33,6 +33,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// 系列
 			LinkPresets.Series,
+
+			// AI 调研
+			LinkPresets.AIResearch,
 		],
 	});
 
@@ -150,6 +153,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		name: "系列",
 		url: "/series/",
 		icon: "material-symbols:layers",
+	},
+	AIResearch: {
+		name: "AI 调研",
+		url: "/archive/?category=AI%20%E8%B0%83%E7%A0%94",
+		icon: "material-symbols:auto-awesome",
 	},
 	Friends: {
 		name: "友链",

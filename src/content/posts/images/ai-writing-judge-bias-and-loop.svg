@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 798" width="880" height="798" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <rect x="0" y="0" width="880" height="798" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Main Title -->
+  <text x="36" y="47" font-size="18.5" font-weight="700" fill="#0f172a">单模型裁判存在严重系统偏差，差异回流与编译闭环经实测可大幅降本提效</text>
+  <line x1="36" y1="66" x2="844" y2="66" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Panel 1 -->
+  <rect x="32" y="84" width="816" height="258" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="114" font-size="14.5" font-weight="700" fill="#1e293b">一、单模型 LLM 裁判的系统性偏差暴露率</text>
+  <rect x="664" y="96" width="164" height="24" rx="12" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="746" y="112" font-size="11" font-weight="600" fill="#b91c1c" text-anchor="middle">0–100% · 越低越可靠</text>
+
+  <!-- Panel 1 Legend -->
+  <rect x="52" y="129" width="11" height="11" rx="2.5" fill="#dc2626"/>
+  <text x="69" y="139" font-size="11.5" fill="#475569">高危失真 (&gt;80%)</text>
+  <rect x="190" y="129" width="11" height="11" rx="2.5" fill="#ea580c"/>
+  <text x="207" y="139" font-size="11.5" fill="#475569">显著失真 (30%–60%)</text>
+
+  <!-- Panel 1 Grid (barX=290, barW=455) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="156" x2="290" y2="312"/>
+    <line x1="403.8" y1="156" x2="403.8" y2="312"/>
+    <line x1="517.5" y1="156" x2="517.5" y2="312"/>
+    <line x1="631.3" y1="156" x2="631.3" y2="312"/>
+    <line x1="745" y1="156" x2="745" y2="312"/>
+  </g>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="290" y="328">0%</text>
+    <text x="403.8" y="328">25%</text>
+    <text x="517.5" y="328">50%</text>
+    <text x="631.3" y="328">75%</text>
+    <text x="745" y="328">100%</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155" text-anchor="end">
+    <text x="276" y="179">冗余改写偏好率（无新增信息）</text>
+    <text x="276" y="215">形式引文包装误选率（等价内容）</text>
+    <text x="276" y="251">劣质内容因引文包装被误选率</text>
+    <text x="276" y="287">候选顺序互换导致的裁决翻转率</text>
+  </g>
+  <g fill="#e2e8f0">
+    <rect x="290" y="164" width="455" height="22" rx="4"/>
+    <rect x="290" y="200" width="455" height="22" rx="4"/>
+    <rect x="290" y="236" width="455" height="22" rx="4"/>
+    <rect x="290" y="272" width="455" height="22" rx="4"/>
+  </g>
+  <rect x="290" y="164" width="418.6" height="22" rx="4" fill="#dc2626"/>
+  <rect x="290" y="200" width="390.4" height="22" rx="4" fill="#dc2626"/>
+  <rect x="290" y="236" width="229.8" height="22" rx="4" fill="#ea580c"/>
+  <rect x="290" y="272" width="150.2" height="22" rx="4" fill="#ea580c"/>
+  <text x="530" y="251" font-size="11" font-weight="500" fill="#b45309">强反引文规约可压至 0%</text>
+
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="180" fill="#b91c1c">&gt;90%</text>
+    <text x="755" y="216" fill="#b91c1c">85.8%</text>
+    <text x="755" y="252" fill="#c2410c">50.5%</text>
+    <text x="755" y="288" fill="#c2410c">~33%</text>
+  </g>
+
+  <!-- Panel 2 -->
+  <rect x="32" y="360" width="816" height="232" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="390" font-size="14.5" font-weight="700" fill="#1e293b">二、质检与回测闭环手段的相对改善幅度</text>
+  <rect x="664" y="372" width="164" height="24" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="746" y="388" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">0–100% · 越高越有效</text>
+
+  <!-- Panel 2 Legend -->
+  <rect x="52" y="405" width="11" height="11" rx="2.5" fill="#2563eb"/>
+  <text x="69" y="415" font-size="11.5" fill="#475569">编辑差异回流（CIPHER / PROSE）</text>
+  <rect x="278" y="405" width="11" height="11" rx="2.5" fill="#0d9488"/>
+  <text x="295" y="415" font-size="11.5" fill="#475569">认知拆解防偏</text>
+
+  <!-- Panel 2 Grid -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="432" x2="290" y2="566"/>
+    <line x1="403.8" y1="432" x2="403.8" y2="566"/>
+    <line x1="517.5" y1="432" x2="517.5" y2="566"/>
+    <line x1="631.3" y1="432" x2="631.3" y2="566"/>
+    <line x1="745" y1="432" x2="745" y2="566"/>
+  </g>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="290" y="581">0%</text>
+    <text x="403.8" y="581">25%</text>
+    <text x="517.5" y="581">50%</text>
+    <text x="631.3" y="581">75%</text>
+    <text x="745" y="581">100%</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155" text-anchor="end">
+    <text x="276" y="453">CIPHER 邮件场景人工编辑成本降幅</text>
+    <text x="276" y="486">PROSE 较 CIPHER 偏好对齐度提升</text>
+    <text x="276" y="519">认知负荷拆解降低裁判自偏好偏差</text>
+    <text x="276" y="552">CIPHER 摘要场景人工编辑成本降幅</text>
+  </g>
+  <g fill="#e2e8f0">
+    <rect x="290" y="438" width="455" height="20" rx="4"/>
+    <rect x="290" y="471" width="455" height="20" rx="4"/>
+    <rect x="290" y="504" width="455" height="20" rx="4"/>
+    <rect x="290" y="537" width="455" height="20" rx="4"/>
+  </g>
+  <rect x="290" y="438" width="332.2" height="20" rx="4" fill="#2563eb"/>
+  <rect x="290" y="471" width="150.2" height="20" rx="4" fill="#2563eb"/>
+  <rect x="290" y="504" width="143.3" height="20" rx="4" fill="#0d9488"/>
+  <rect x="290" y="537" width="141.1" height="20" rx="4" fill="#2563eb"/>
+
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="453" fill="#1d4ed8">-73%</text>
+    <text x="755" y="486" fill="#1d4ed8">+33%</text>
+    <text x="755" y="519" fill="#0f766e">-31.5%</text>
+    <text x="755" y="552" fill="#1d4ed8">-31%</text>
+  </g>
+
+  <!-- Panel 3 -->
+  <rect x="32" y="610" width="816" height="164" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="639" font-size="14.5" font-weight="700" fill="#1e293b">三、离线提示词编译的聚合分数绝对增益</text>
+  <rect x="592" y="621" width="236" height="24" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="710" y="637" font-size="11" font-weight="600" fill="#0369a1" text-anchor="middle">GPT-4.1 Mini 聚合分增益 · 越高越优</text>
+
+  <!-- Panel 3 Legend -->
+  <rect x="52" y="652" width="11" height="11" rx="2.5" fill="#2563eb"/>
+  <text x="69" y="662" font-size="11.5" fill="#475569">反思式进化编译（GEPA）</text>
+  <rect x="234" y="652" width="11" height="11" rx="2.5" fill="#64748b"/>
+  <text x="251" y="662" font-size="11.5" fill="#475569">对照基线（MIPROv2）</text>
+
+  <!-- Panel 3 Grid (barX=290, barW=455, scale 0..15) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="678" x2="290" y2="746"/>
+    <line x1="381" y1="678" x2="381" y2="746"/>
+    <line x1="472" y1="678" x2="472" y2="746"/>
+    <line x1="563" y1="678" x2="563" y2="746"/>
+    <line x1="654" y1="678" x2="654" y2="746"/>
+    <line x1="745" y1="678" x2="745" y2="746"/>
+  </g>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="290" y="761">0</text>
+    <text x="381" y="761">3</text>
+    <text x="472" y="761">6</text>
+    <text x="563" y="761">9</text>
+    <text x="654" y="761">12</text>
+    <text x="745" y="761">15</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155" text-anchor="end">
+    <text x="276" y="700">DSPy GEPA 反思式进化编译</text>
+    <text x="276" y="732">DSPy MIPROv2 贝叶斯联合搜索</text>
+  </g>
+  <rect x="290" y="684" width="455" height="24" rx="4" fill="#e2e8f0"/>
+  <rect x="290" y="716" width="455" height="24" rx="4" fill="#e2e8f0"/>
+  <rect x="290" y="684" width="370.1" height="24" rx="4" fill="#2563eb"/>
+  <text x="648" y="700" font-size="11.5" font-weight="600" fill="#ffffff" text-anchor="end">提示词最高缩短 9.2×</text>
+  <rect x="290" y="716" width="169.9" height="24" rx="4" fill="#64748b"/>
+
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="701" fill="#1d4ed8">+12.2 分</text>
+    <text x="755" y="733" fill="#475569">+5.6 分</text>
+  </g>
+</svg>
