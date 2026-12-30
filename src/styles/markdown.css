@@ -227,3 +227,99 @@ body.wallpaper-transparent .custom-md {
   }
 }
 
+/* Dark-mode adaptive inline SVG charts in Markdown posts */
+.custom-md .adaptive-svg-chart {
+  --chart-bg: #ffffff;
+  --chart-panel: #f8fafc;
+  --chart-border: #e2e8f0;
+  --chart-grid: #e2e8f0;
+  --chart-track: #e2e8f0;
+  --chart-title: #0f172a;
+  --chart-subtitle: #1e293b;
+  --chart-text: #334155;
+  --chart-muted: #64748b;
+  --chart-ink: #475569;
+  --chart-blue: #2563eb;
+  --chart-blue-text: #1d4ed8;
+  --chart-blue-strong: #1e3a8a;
+  --chart-blue-bg: #eff6ff;
+  --chart-blue-border: #bfdbfe;
+  --chart-orange: #ea580c;
+  --chart-orange-text: #c2410c;
+  --chart-orange-bg: #fff7ed;
+  --chart-orange-border: #fdba74;
+  --chart-red: #dc2626;
+  --chart-red-text: #b91c1c;
+  --chart-red-bg: #fef2f2;
+  --chart-red-border: #fecaca;
+  --chart-teal: #0d9488;
+  --chart-teal-text: #0f766e;
+  --chart-teal-strong: #134e4a;
+  --chart-teal-bg: #f0fdfa;
+  --chart-teal-border: #99f6e4;
+  --chart-purple: #7c3aed;
+  --chart-purple-text: #6d28d9;
+  --chart-purple-strong: #4c1d95;
+  --chart-purple-bg: #f5f3ff;
+  --chart-purple-border: #ddd6fe;
+  --chart-green: #16a34a;
+  --chart-green-text: #15803d;
+  --chart-green-bg: #f0fdf4;
+  --chart-green-border: #bbf7d0;
+
+  margin: 1.5rem 0;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  figcaption {
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.75;
+    margin-top: 0.5rem;
+  }
+}
+
+:root.dark .custom-md .adaptive-svg-chart {
+  --chart-bg: #1e232a;
+  --chart-panel: #171b21;
+  --chart-border: #334155;
+  --chart-grid: #334155;
+  --chart-track: #2d3748;
+  --chart-title: #f1f5f9;
+  --chart-subtitle: #e2e8f0;
+  --chart-text: #cbd5e1;
+  --chart-muted: #94a3b8;
+  --chart-ink: #94a3b8;
+  --chart-blue: #60a5fa;
+  --chart-blue-text: #93c5fd;
+  --chart-blue-strong: #bfdbfe;
+  --chart-blue-bg: #172554;
+  --chart-blue-border: #1e40af;
+  --chart-orange: #fb923c;
+  --chart-orange-text: #fdba74;
+  --chart-orange-bg: #431407;
+  --chart-orange-border: #9a3412;
+  --chart-red: #f87171;
+  --chart-red-text: #fca5a5;
+  --chart-red-bg: #450a0a;
+  --chart-red-border: #991b1b;
+  --chart-teal: #2dd4bf;
+  --chart-teal-text: #5eead4;
+  --chart-teal-strong: #99f6e4;
+  --chart-teal-bg: #042f2e;
+  --chart-teal-border: #115e59;
+  --chart-purple: #a78bfa;
+  --chart-purple-text: #c4b5fd;
+  --chart-purple-strong: #ddd6fe;
+  --chart-purple-bg: #2e1065;
+  --chart-purple-border: #5b21b6;
+  --chart-green: #4ade80;
+  --chart-green-text: #86efac;
+  --chart-green-bg: #052e16;
+  --chart-green-border: #166534;
+}
+
