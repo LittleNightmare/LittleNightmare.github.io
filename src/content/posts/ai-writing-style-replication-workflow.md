@@ -24,7 +24,128 @@ slug: ai-writing-style-replication-workflow
 
 在深层逻辑与文本密度上，大模型默认生成还面临严重的论证坍缩（Argument Collapse）、文体鸿沟与密度失调。2026 年一项针对《纽约时报》辩论语料的实证研究发现，在同题讨论中人类作者提出独特主论点的比例为 65.3%，而原生 LLM 仅有 3.4%；在篇章推进上，LLM 高度收敛于“直接抛观点 → 泛化且带缓冲词的分论点 → 提出建议”的单一弧线，而人类更擅长调用具体、贴合主题的专属证据与多元论证路径。一篇 2026 年行业实测总结同样揭示了显著的文体断层：在同等方法与 6 个主流模型下，新闻与正式邮件等强结构文本的作者风格验证准确率可达 95% 以上，但高度依赖个人不规则语感的非正式博客则骤降至约 19%。此外，发表于 PLOS ONE 的 2026 年学术摘要对比研究显示，AI 生成摘要的整体 Flesch 阅读易读度显著低于人类（AI 为 11.50，人类为 17.00），而在计算机领域摘要中 AI 的词汇密度显著偏高（AI 为 67.80%，人类为 64.20%），说明模型虽掌握专业术语，却难以自动校准信息密度以契合特定领域的阅读习惯。[^3]
 
-![原生模型在论证独特性与复杂约束上存在显著坍缩，工程化手段可带来量级跃升](./images/ai-writing-collapse-and-leverage.svg)
+<figure class="adaptive-svg-chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 758" width="880" height="758" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <rect x="0" y="0" width="880" height="758" rx="16" fill="var(--chart-bg)" stroke="var(--chart-border)" stroke-width="1.5"/>
+  <!-- Main Title -->
+  <text x="36" y="47" font-size="18.5" font-weight="700" fill="var(--chart-title)">原生模型在论证独特性与复杂约束上存在显著坍缩，工程化手段可带来量级跃升</text>
+  <line x1="36" y1="66" x2="844" y2="66" stroke="var(--chart-border)" stroke-width="1"/>
+  <!-- Panel 1 -->
+  <rect x="32" y="84" width="816" height="270" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="114" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">一、文体复刻、论证唯一性与多约束通过率（单位：%）</text>
+  <!-- Panel 1 Legend -->
+  <rect x="52" y="129" width="11" height="11" rx="2.5" fill="var(--chart-blue)"/>
+  <text x="69" y="139" font-size="11.5" fill="var(--chart-ink)">人类基线 / 强结构参照</text>
+  <rect x="224" y="129" width="11" height="11" rx="2.5" fill="var(--chart-orange)"/>
+  <text x="241" y="139" font-size="11.5" fill="var(--chart-ink)">多约束上限</text>
+  <rect x="328" y="129" width="11" height="11" rx="2.5" fill="var(--chart-red)"/>
+  <text x="345" y="139" font-size="11.5" fill="var(--chart-ink)">LLM 风格与论证坍缩</text>
+  <!-- Panel 1 Grid (barX=290, barW=460) -->
+  <g stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="156" x2="290" y2="324"/>
+    <line x1="405" y1="156" x2="405" y2="324"/>
+    <line x1="520" y1="156" x2="520" y2="324"/>
+    <line x1="635" y1="156" x2="635" y2="324"/>
+    <line x1="750" y1="156" x2="750" y2="324"/>
+  </g>
+  <g font-size="11" fill="var(--chart-muted)" text-anchor="middle">
+    <text x="290" y="340">0%</text>
+    <text x="405" y="340">25%</text>
+    <text x="520" y="340">50%</text>
+    <text x="635" y="340">75%</text>
+    <text x="750" y="340">100%</text>
+  </g>
+  <!-- Panel 1 Bars -->
+  <g font-size="12.5" fill="var(--chart-text)" text-anchor="end">
+    <text x="276" y="178">结构化文本风格验证准确率</text>
+    <text x="276" y="211">人类主论点唯一率</text>
+    <text x="276" y="244">最强模型多约束全满足率</text>
+    <text x="276" y="277">非正式博客风格验证准确率</text>
+    <text x="276" y="310">原生 LLM 主论点唯一率</text>
+  </g>
+  <g fill="var(--chart-track)">
+    <rect x="290" y="164" width="460" height="20" rx="4"/>
+    <rect x="290" y="197" width="460" height="20" rx="4"/>
+    <rect x="290" y="230" width="460" height="20" rx="4"/>
+    <rect x="290" y="263" width="460" height="20" rx="4"/>
+    <rect x="290" y="296" width="460" height="20" rx="4"/>
+  </g>
+  <rect x="290" y="164" width="437" height="20" rx="4" fill="var(--chart-blue)"/>
+  <rect x="290" y="197" width="300.4" height="20" rx="4" fill="var(--chart-blue)"/>
+  <rect x="290" y="230" width="225.4" height="20" rx="4" fill="var(--chart-orange)"/>
+  <rect x="290" y="263" width="87.4" height="20" rx="4" fill="var(--chart-red)"/>
+  <rect x="290" y="296" width="15.6" height="20" rx="4" fill="var(--chart-red)"/>
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="760" y="179" fill="var(--chart-blue-text)">≥95%</text>
+    <text x="760" y="212" fill="var(--chart-blue-text)">65.3%</text>
+    <text x="760" y="245" fill="var(--chart-orange-text)">&lt;50%</text>
+    <text x="760" y="278" fill="var(--chart-red-text)">~19%</text>
+    <text x="760" y="311" fill="var(--chart-red-text)">3.4%</text>
+  </g>
+  <!-- Panel 2 -->
+  <rect x="32" y="372" width="816" height="186" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="402" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">二、统计自然度落差：平均困惑度对比（Perplexity，数值越高代表表达越不可预测）</text>
+  <!-- Panel 2 Grid (barX=290, barW=460, scale 0..35) -->
+  <g stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="420" x2="290" y2="522"/>
+    <line x1="382" y1="420" x2="382" y2="522"/>
+    <line x1="474" y1="420" x2="474" y2="522"/>
+    <line x1="566" y1="420" x2="566" y2="522"/>
+    <line x1="658" y1="420" x2="658" y2="522"/>
+    <line x1="750" y1="420" x2="750" y2="522"/>
+  </g>
+  <g font-size="11" fill="var(--chart-muted)" text-anchor="middle">
+    <text x="290" y="539">0</text>
+    <text x="382" y="539">7</text>
+    <text x="474" y="539">14</text>
+    <text x="566" y="539">21</text>
+    <text x="658" y="539">28</text>
+    <text x="750" y="539">35</text>
+  </g>
+  <g font-size="12.5" fill="var(--chart-text)" text-anchor="end">
+    <text x="276" y="444">人类文章平均困惑度</text>
+    <text x="276" y="502">风格匹配 LLM 平均困惑度</text>
+  </g>
+  <rect x="290" y="428" width="460" height="22" rx="4" fill="var(--chart-track)"/>
+  <rect x="290" y="486" width="460" height="22" rx="4" fill="var(--chart-track)"/>
+  <rect x="290" y="428" width="387.7" height="22" rx="4" fill="var(--chart-blue)"/>
+  <rect x="290" y="486" width="199.8" height="22" rx="4" fill="var(--chart-orange)"/>
+  <!-- Gap annotation between 15.2 (489.8) and 29.5 (677.7) -->
+  <line x1="489.8" y1="450" x2="489.8" y2="486" stroke="var(--chart-orange)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="677.7" y1="450" x2="677.7" y2="486" stroke="var(--chart-blue)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="493" y1="468" x2="674.5" y2="468" stroke="var(--chart-muted)" stroke-width="1.2"/>
+  <polygon points="489.8,468 496,464.5 496,471.5" fill="var(--chart-muted)"/>
+  <polygon points="677.7,468 671.5,464.5 671.5,471.5" fill="var(--chart-muted)"/>
+  <rect x="512" y="458" width="144" height="20" rx="10" fill="var(--chart-bg)" stroke="var(--chart-orange-border)" stroke-width="1"/>
+  <text x="584" y="472" font-size="10.5" font-weight="600" fill="var(--chart-orange-text)" text-anchor="middle">约 1.94× 不可预测性落差</text>
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="760" y="444" fill="var(--chart-blue-text)">29.5</text>
+    <text x="760" y="502" fill="var(--chart-orange-text)">15.2</text>
+  </g>
+  <!-- Panel 3: KPI Cards -->
+  <rect x="32" y="576" width="816" height="156" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="606" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">三、高杠杆工程化手段实测收益（相对原生或传统基线的量化增益）</text>
+  <!-- Card 1 -->
+  <rect x="52" y="622" width="248" height="94" rx="10" fill="var(--chart-blue-bg)" stroke="var(--chart-blue-border)" stroke-width="1"/>
+  <text x="70" y="644" font-size="12" font-weight="600" fill="var(--chart-blue-text)">提示策略杠杆</text>
+  <text x="70" y="676" font-size="28" font-weight="800" fill="var(--chart-blue-strong)">23.5×</text>
+  <text x="70" y="694" font-size="11.5" fill="var(--chart-text)">Few-shot 相对 Zero-shot</text>
+  <text x="70" y="709" font-size="11" fill="var(--chart-muted)">风格匹配准确率最高提升</text>
+  <!-- Card 2 -->
+  <rect x="316" y="622" width="248" height="94" rx="10" fill="var(--chart-teal-bg)" stroke="var(--chart-teal-border)" stroke-width="1"/>
+  <text x="334" y="644" font-size="12" font-weight="600" fill="var(--chart-teal-text)">裁判评估去偏</text>
+  <text x="334" y="676" font-size="28" font-weight="800" fill="var(--chart-teal-strong)">-31.5%</text>
+  <text x="334" y="694" font-size="11.5" fill="var(--chart-text)">认知负荷拆解评估</text>
+  <text x="334" y="709" font-size="11" fill="var(--chart-muted)">裁判自偏好偏差（SPB）平均降幅</text>
+  <!-- Card 3 -->
+  <rect x="580" y="622" width="248" height="94" rx="10" fill="var(--chart-purple-bg)" stroke="var(--chart-purple-border)" stroke-width="1"/>
+  <text x="598" y="644" font-size="12" font-weight="600" fill="var(--chart-purple-text)">反思式提示编译</text>
+  <text x="598" y="676" font-size="28" font-weight="800" fill="var(--chart-purple-strong)">35×</text>
+  <text x="598" y="694" font-size="11.5" fill="var(--chart-text)">DSPy GEPA 对比 GRPO</text>
+  <text x="598" y="709" font-size="11" fill="var(--chart-muted)">更少采样开销且精度高出 6–12%</text>
+</svg>
+<figcaption>原生模型在论证独特性与复杂约束上存在显著坍缩，工程化手段可带来量级跃升</figcaption>
+</figure>
 
 基于上述证据，直接向模型丢入样本并要求“总结写作风格”属于典型的理论可行、实测低效做法——模型通常会吐出“逻辑清晰、客观平实、深入浅出”这类无法证伪且与其默认行为无异的空泛描述。经实践检验有效的逆向拆解体系，需依次做好四项动作：[^4]
 
@@ -73,7 +194,150 @@ slug: ai-writing-style-replication-workflow
 
 同样，未经校准的单模型 LLM-as-a-Judge 充斥着四类系统性偏差。首先是冗余偏好（Verbosity Bias）：2023 年针对 GPT-3.5 与 Claude 等模型的评测显示，在未增加任何有效信息的前提下仅拉长篇幅，裁判偏好更长版本的比例超过 90%，直接纵容“注水 AI 腔”。其次是自偏好偏差（Self-Preference Bias / SPB）：裁判因对自身及同家族模型生成的低困惑度分布更为熟悉，会系统性给自家输出打高分，形成封闭自嗨循环。第三是形式包装与引文偏差（Presentation Bias）：2026 年一项评测指出，在实质内容完全等价的成对回答中，仅套上类似引文或来源标签的外壳，GPT-5.5 就有 85.8% 的概率选中带引文外观的候选项（Claude 与 DeepSeek 分别为 50.9% 和 47.2%），在软分级场景下 GPT-5.5 甚至有 50.5% 的概率误选质量更差但带引文包装的版本，直至注入强反引文规约才可将该误选压至 0%。第四是位置偏差与中段压缩：交换两个候选文本的先后顺序时，早期实测中即便是 GPT-4 也仅在约三分之二的案例中维持一致裁决（约三分之一发生立场翻转），且连续分数制普遍呈现中间分扎堆与“老好人”宽松偏倚。[^16]
 
-![单模型裁判存在严重系统偏差，差异回流与编译闭环经实测可大幅降本提效](./images/ai-writing-judge-bias-and-loop.svg)
+<figure class="adaptive-svg-chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 798" width="880" height="798" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+  <rect x="0" y="0" width="880" height="798" rx="16" fill="var(--chart-bg)" stroke="var(--chart-border)" stroke-width="1.5"/>
+  <!-- Main Title -->
+  <text x="36" y="47" font-size="18.5" font-weight="700" fill="var(--chart-title)">单模型裁判存在严重系统偏差，差异回流与编译闭环经实测可大幅降本提效</text>
+  <line x1="36" y1="66" x2="844" y2="66" stroke="var(--chart-border)" stroke-width="1"/>
+  <!-- Panel 1 -->
+  <rect x="32" y="84" width="816" height="258" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="114" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">一、单模型 LLM 裁判的系统性偏差暴露率</text>
+  <rect x="664" y="96" width="164" height="24" rx="12" fill="var(--chart-red-bg)" stroke="var(--chart-red-border)" stroke-width="1"/>
+  <text x="746" y="112" font-size="11" font-weight="600" fill="var(--chart-red-text)" text-anchor="middle">0–100% · 越低越可靠</text>
+  <!-- Panel 1 Legend -->
+  <rect x="52" y="129" width="11" height="11" rx="2.5" fill="var(--chart-red)"/>
+  <text x="69" y="139" font-size="11.5" fill="var(--chart-ink)">高危失真 (&gt;80%)</text>
+  <rect x="190" y="129" width="11" height="11" rx="2.5" fill="var(--chart-orange)"/>
+  <text x="207" y="139" font-size="11.5" fill="var(--chart-ink)">显著失真 (30%–60%)</text>
+  <!-- Panel 1 Grid (barX=290, barW=455) -->
+  <g stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="156" x2="290" y2="312"/>
+    <line x1="403.8" y1="156" x2="403.8" y2="312"/>
+    <line x1="517.5" y1="156" x2="517.5" y2="312"/>
+    <line x1="631.3" y1="156" x2="631.3" y2="312"/>
+    <line x1="745" y1="156" x2="745" y2="312"/>
+  </g>
+  <g font-size="11" fill="var(--chart-muted)" text-anchor="middle">
+    <text x="290" y="328">0%</text>
+    <text x="403.8" y="328">25%</text>
+    <text x="517.5" y="328">50%</text>
+    <text x="631.3" y="328">75%</text>
+    <text x="745" y="328">100%</text>
+  </g>
+  <g font-size="12.5" fill="var(--chart-text)" text-anchor="end">
+    <text x="276" y="179">冗余改写偏好率（无新增信息）</text>
+    <text x="276" y="215">形式引文包装误选率（等价内容）</text>
+    <text x="276" y="251">劣质内容因引文包装被误选率</text>
+    <text x="276" y="287">候选顺序互换导致的裁决翻转率</text>
+  </g>
+  <g fill="var(--chart-track)">
+    <rect x="290" y="164" width="455" height="22" rx="4"/>
+    <rect x="290" y="200" width="455" height="22" rx="4"/>
+    <rect x="290" y="236" width="455" height="22" rx="4"/>
+    <rect x="290" y="272" width="455" height="22" rx="4"/>
+  </g>
+  <rect x="290" y="164" width="418.6" height="22" rx="4" fill="var(--chart-red)"/>
+  <rect x="290" y="200" width="390.4" height="22" rx="4" fill="var(--chart-red)"/>
+  <rect x="290" y="236" width="229.8" height="22" rx="4" fill="var(--chart-orange)"/>
+  <rect x="290" y="272" width="150.2" height="22" rx="4" fill="var(--chart-orange)"/>
+  <text x="530" y="251" font-size="11" font-weight="500" fill="var(--chart-orange-text)">强反引文规约可压至 0%</text>
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="180" fill="var(--chart-red-text)">&gt;90%</text>
+    <text x="755" y="216" fill="var(--chart-red-text)">85.8%</text>
+    <text x="755" y="252" fill="var(--chart-orange-text)">50.5%</text>
+    <text x="755" y="288" fill="var(--chart-orange-text)">~33%</text>
+  </g>
+  <!-- Panel 2 -->
+  <rect x="32" y="360" width="816" height="232" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="390" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">二、质检与回测闭环手段的相对改善幅度</text>
+  <rect x="664" y="372" width="164" height="24" rx="12" fill="var(--chart-blue-bg)" stroke="var(--chart-blue-border)" stroke-width="1"/>
+  <text x="746" y="388" font-size="11" font-weight="600" fill="var(--chart-blue-text)" text-anchor="middle">0–100% · 越高越有效</text>
+  <!-- Panel 2 Legend -->
+  <rect x="52" y="405" width="11" height="11" rx="2.5" fill="var(--chart-blue)"/>
+  <text x="69" y="415" font-size="11.5" fill="var(--chart-ink)">编辑差异回流（CIPHER / PROSE）</text>
+  <rect x="278" y="405" width="11" height="11" rx="2.5" fill="var(--chart-teal)"/>
+  <text x="295" y="415" font-size="11.5" fill="var(--chart-ink)">认知拆解防偏</text>
+  <!-- Panel 2 Grid -->
+  <g stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="432" x2="290" y2="566"/>
+    <line x1="403.8" y1="432" x2="403.8" y2="566"/>
+    <line x1="517.5" y1="432" x2="517.5" y2="566"/>
+    <line x1="631.3" y1="432" x2="631.3" y2="566"/>
+    <line x1="745" y1="432" x2="745" y2="566"/>
+  </g>
+  <g font-size="11" fill="var(--chart-muted)" text-anchor="middle">
+    <text x="290" y="581">0%</text>
+    <text x="403.8" y="581">25%</text>
+    <text x="517.5" y="581">50%</text>
+    <text x="631.3" y="581">75%</text>
+    <text x="745" y="581">100%</text>
+  </g>
+  <g font-size="12.5" fill="var(--chart-text)" text-anchor="end">
+    <text x="276" y="453">CIPHER 邮件场景人工编辑成本降幅</text>
+    <text x="276" y="486">PROSE 较 CIPHER 偏好对齐度提升</text>
+    <text x="276" y="519">认知负荷拆解降低裁判自偏好偏差</text>
+    <text x="276" y="552">CIPHER 摘要场景人工编辑成本降幅</text>
+  </g>
+  <g fill="var(--chart-track)">
+    <rect x="290" y="438" width="455" height="20" rx="4"/>
+    <rect x="290" y="471" width="455" height="20" rx="4"/>
+    <rect x="290" y="504" width="455" height="20" rx="4"/>
+    <rect x="290" y="537" width="455" height="20" rx="4"/>
+  </g>
+  <rect x="290" y="438" width="332.2" height="20" rx="4" fill="var(--chart-blue)"/>
+  <rect x="290" y="471" width="150.2" height="20" rx="4" fill="var(--chart-blue)"/>
+  <rect x="290" y="504" width="143.3" height="20" rx="4" fill="var(--chart-teal)"/>
+  <rect x="290" y="537" width="141.1" height="20" rx="4" fill="var(--chart-blue)"/>
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="453" fill="var(--chart-blue-text)">-73%</text>
+    <text x="755" y="486" fill="var(--chart-blue-text)">+33%</text>
+    <text x="755" y="519" fill="var(--chart-teal-text)">-31.5%</text>
+    <text x="755" y="552" fill="var(--chart-blue-text)">-31%</text>
+  </g>
+  <!-- Panel 3 -->
+  <rect x="32" y="610" width="816" height="164" rx="12" fill="var(--chart-panel)" stroke="var(--chart-border)" stroke-width="1"/>
+  <text x="52" y="639" font-size="14.5" font-weight="700" fill="var(--chart-subtitle)">三、离线提示词编译的聚合分数绝对增益</text>
+  <rect x="592" y="621" width="236" height="24" rx="12" fill="var(--chart-blue-bg)" stroke="var(--chart-blue-border)" stroke-width="1"/>
+  <text x="710" y="637" font-size="11" font-weight="600" fill="var(--chart-blue-text)" text-anchor="middle">GPT-4.1 Mini 聚合分增益 · 越高越优</text>
+  <!-- Panel 3 Legend -->
+  <rect x="52" y="652" width="11" height="11" rx="2.5" fill="var(--chart-blue)"/>
+  <text x="69" y="662" font-size="11.5" fill="var(--chart-ink)">反思式进化编译（GEPA）</text>
+  <rect x="234" y="652" width="11" height="11" rx="2.5" fill="var(--chart-muted)"/>
+  <text x="251" y="662" font-size="11.5" fill="var(--chart-ink)">对照基线（MIPROv2）</text>
+  <!-- Panel 3 Grid (barX=290, barW=455, scale 0..15) -->
+  <g stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="290" y1="678" x2="290" y2="746"/>
+    <line x1="381" y1="678" x2="381" y2="746"/>
+    <line x1="472" y1="678" x2="472" y2="746"/>
+    <line x1="563" y1="678" x2="563" y2="746"/>
+    <line x1="654" y1="678" x2="654" y2="746"/>
+    <line x1="745" y1="678" x2="745" y2="746"/>
+  </g>
+  <g font-size="11" fill="var(--chart-muted)" text-anchor="middle">
+    <text x="290" y="761">0</text>
+    <text x="381" y="761">3</text>
+    <text x="472" y="761">6</text>
+    <text x="563" y="761">9</text>
+    <text x="654" y="761">12</text>
+    <text x="745" y="761">15</text>
+  </g>
+  <g font-size="12.5" fill="var(--chart-text)" text-anchor="end">
+    <text x="276" y="700">DSPy GEPA 反思式进化编译</text>
+    <text x="276" y="732">DSPy MIPROv2 贝叶斯联合搜索</text>
+  </g>
+  <rect x="290" y="684" width="455" height="24" rx="4" fill="var(--chart-track)"/>
+  <rect x="290" y="716" width="455" height="24" rx="4" fill="var(--chart-track)"/>
+  <rect x="290" y="684" width="370.1" height="24" rx="4" fill="var(--chart-blue)"/>
+  <text x="648" y="700" font-size="11.5" font-weight="600" fill="var(--chart-bg)" text-anchor="end">提示词最高缩短 9.2×</text>
+  <rect x="290" y="716" width="169.9" height="24" rx="4" fill="var(--chart-muted)"/>
+  <g font-size="13" font-weight="700" text-anchor="start">
+    <text x="755" y="701" fill="var(--chart-blue-text)">+12.2 分</text>
+    <text x="755" y="733" fill="var(--chart-ink)">+5.6 分</text>
+  </g>
+</svg>
+<figcaption>单模型裁判存在严重系统偏差，差异回流与编译闭环经实测可大幅降本提效</figcaption>
+</figure>
 
 要落地高可信度的“复刻度评估”，工程界公认的第一原则是 “Never send an LLM to do a linter's job（绝不派大模型去做代码检查器的活）”[^17]。据此，质检与回测体系应严格切分为三层混合架构：[^18]
 
